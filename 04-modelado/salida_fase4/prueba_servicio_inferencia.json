@@ -5,7 +5,7 @@
     "phase": "Fase 4 - Modelado (Borrador Funcional)",
     "model_loaded": true,
     "model_name": "modelo_candidato_lgbm.pkl",
-    "loaded_at": "2026-11-15T18:58:48Z"
+    "loaded_at": "2026-11-30T21:43:37Z"
   },
   "model_info_summary": {
     "model_name": "modelo_candidato_lgbm.pkl",
@@ -61,7 +61,7 @@
           "gain_pct": 2.4334
         }
       ],
-      "latencia_ms": 185.795,
+      "latencia_ms": 68.634,
       "perfil_prueba": "perfil_bajo_riesgo",
       "target_real_val": 0
     },
@@ -103,7 +103,7 @@
           "gain_pct": 2.4334
         }
       ],
-      "latencia_ms": 326.915,
+      "latencia_ms": 131.202,
       "perfil_prueba": "perfil_zona_gris",
       "target_real_val": 0
     },
@@ -145,7 +145,7 @@
           "gain_pct": 2.4334
         }
       ],
-      "latencia_ms": 290.049,
+      "latencia_ms": 84.722,
       "perfil_prueba": "perfil_alto_riesgo",
       "target_real_val": 0
     }
@@ -153,7 +153,7 @@
   "batch_prediction_verified": {
     "total_evaluados": 10,
     "modelo_utilizado": "modelo_candidato_lgbm.pkl",
-    "latencia_total_ms": 295.872,
+    "latencia_total_ms": 86.293,
     "resultados": [
       {
         "sk_id_curr": 396899,

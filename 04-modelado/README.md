@@ -14,10 +14,10 @@
 | [`../services/inference-service/main.py`](../services/inference-service/main.py) + [`../services/inference-service/requirements.txt`](../services/inference-service/requirements.txt) | `F4.5` *(Fila 25)* | Desarrollo inicial (borrador funcional) del microservicio de inferencia con `FastAPI` (`/health`, `/model/info`, `/predict`, `/predict/batch`). |
 | [`../services/inference-service/Dockerfile`](../services/inference-service/Dockerfile) + [`../docker-compose.yml`](../docker-compose.yml) | `F4.6` *(Fila 26)* | Configuración reproducible de contenedor Docker (`python:3.11-slim` + `libgomp1`) y orquestación local con volumen `:ro`. |
 | [`scripts/generate_figures.py`](scripts/generate_figures.py) + [`figuras/`](figuras/) | Visualización F4 | 8 gráficos de alta resolución (300 DPI): curvas ROC (`F01`), curvas PR (`F02`), curva KS (`F03`), boxplots CV 5-Fold (`F04`), importancia Top-25 (`F05`), distribución de scores (`F06`), curvas de calibración y Brier Score (`F07`) y arquitectura (`diagrama_arquitectura.png`). |
-| [`fase4_modelado.ipynb`](fase4_modelado.ipynb) | Notebook F4 | Notebook ejecutado con la demostrativa completa de los modelos, tablas comparativas, figuras y prueba local del servicio de inferencia. |
+| [`fase4_modelado.ipynb`](fase4_modelado.ipynb) | Notebook F4 | Notebook demostrativo ejecutado: lee los artefactos, muestra tablas, figuras y la prueba local del servicio. El entrenamiento se reproduce con los scripts. |
 | [`04_informe_modelado.md`](04_informe_modelado.md) + [`04-MODELADO.pdf`](04-MODELADO.pdf) | Cierre Fase 4 | Informe técnico completo en formato Markdown y PDF académico. |
+| [`ANEXO_CIERRE_FASE4.md`](ANEXO_CIERRE_FASE4.md) | Cierre documental F4 | Anexo de limitaciones metodológicas, excepciones de gobernanza, ablación y correcciones de consistencia. |
 | [`DOCUMENTACION_FASE4_MODELADO.md`](DOCUMENTACION_FASE4_MODELADO.md) | Documentación F4 | Documentación integral y explicativa de todos los componentes y artefactos de la Fase 4. |
-| [`GUION_EXPOSICION_FASE4_MODELADO.md`](GUION_EXPOSICION_FASE4_MODELADO.md) | Sustentación F4 | Guion oral verbatim estructurado a 10 minutos para la exposición y defensa técnica ante el jurado. |
 
 ## Reproducibilidad del Pipeline de la Fase 4
 
@@ -27,7 +27,9 @@ Desde la raíz del repositorio (`Sistema-Predictivo_Home-Credit/`):
 .\.venv\Scripts\python.exe 04-modelado\scripts\train_baseline.py
 .\.venv\Scripts\python.exe 04-modelado\scripts\train_gbdt.py
 .\.venv\Scripts\python.exe 04-modelado\scripts\cross_validation.py
+.\.venv\Scripts\python.exe 04-modelado\scripts\evaluate_statistical_tests.py
 .\.venv\Scripts\python.exe 04-modelado\scripts\generate_figures.py
+.\.venv\Scripts\python.exe 04-modelado\scripts\build_deliverables.py
 ```
 
 Para levantar el servicio de inferencia localmente:

@@ -280,8 +280,8 @@ Siguiendo el cronograma de la Fase 4, se diseñó y construyó el borrador funci
 
 1. **Servicio REST en Python ([`services/inference-service/main.py`](../services/inference-service/main.py) — Tarea F4.5):**
    * Implementado sobre `FastAPI` y `Pydantic v2`, carga en el arranque (`startup`) el modelo `models/modelo_candidato_lgbm.pkl` y el contrato [`models/metadata_inferencia.json`](../models/metadata_inferencia.json).
-   * Expone cuatro rutas operativas: `GET /health` (chequeo de disponibilidad), `GET /model/info` (gobernanza, métricas certificadas, variables excluidas por Ley N.° 29733 y Top-10 variables por Gain), `POST /predict` (calificación individual en $< 15\text{ ms}$) y `POST /predict/batch` (calificación por lotes de hasta $500$ solicitudes).
-   * Aplica la regla preliminar de decisión tricotómica: **Aprobación Automática** ($p < 0.35$), **Zona Gris — Revisión Manual** ($0.35 \le p \le 0.60$, que aísla exactamente el **$26.44\%$** de las solicitudes de `val.parquet`, cumpliendo la meta del *Business Case* de evaluar automáticamente el $\approx 73.56\%$ de la cartera) y **Rechazo Automático** ($p > 0.60$).
+   * Expone cuatro rutas operativas: `GET /health` (chequeo de disponibilidad), `GET /model/info` (gobernanza, métricas certificadas, variables excluidas por Ley N.° 29733 y Top-10 variables por Gain), `POST /predict` (calificación individual; las mediciones preliminares con `TestClient` registraron 80–327 ms según la ejecución por el *overhead* de la prueba, por lo que el *benchmark* con *warm-up* se realizará en Fase 6) y `POST /predict/batch` (calificación por lotes de hasta $500$ solicitudes).
+   * Aplica la regla preliminar de decisión tricotómica: **Aprobación Automática** ($p < 0.35$), **Zona Gris — Revisión Manual** ($0.35 \le p \le 0.60$, que aísla el **$26.68\%$** de las solicitudes de `val.parquet` y automatiza el **$73.32\%$** de la cartera) y **Rechazo Automático** ($p > 0.60$). Esta política es preliminar: no alcanza el 75% meta del *Business Case* y será reemplazada por la política óptima de Fase 5.
 2. **Contenerización Reproducible ([`services/inference-service/Dockerfile`](../services/inference-service/Dockerfile) y [`docker-compose.yml`](../docker-compose.yml) — Tarea F4.6):**
    * Basada en `python:3.11-slim` con `libgomp1`, usuario sin privilegios (`appuser`, UID `10001`), chequeo de salud automático (`HEALTHCHECK`) y montaje del volumen `./models:/app/models:ro` en modo de solo lectura.
 
@@ -292,6 +292,42 @@ Siguiendo el cronograma de la Fase 4, se diseñó y construyó el borrador funci
 1. **Cumplimiento pleno de los criterios de éxito técnicos en Fase 4:** Los tres algoritmos supervisados entrenados superan la meta del *Project Charter* ($\text{ROC-AUC} \ge 0.7500$), liderados por **`LightGBM` con $\text{ROC-AUC}_{\text{val}} = 0.78865$** ($\text{CV 5-Fold} = 0.78092 \pm 0.00268$), **$\text{PR-AUC}_{\text{val}} = 0.28720$** ($3.56\times$ sobre el azar) y **$\text{KS}_{\text{val}} = 0.44086$**.
 2. **Insumos listos para la Fase 5 (Evaluación y Optimización):**
    * En la Fase 5 (`SCRUM-36` a `SCRUM-42`) se tomará el modelo candidato `models/modelo_candidato_lgbm.pkl` y las probabilidades sobre `val.parquet` para ejecutar: (i) la optimización formal de la curva de costo esperado y los umbrales definitivos de la **zona gris**, (ii) la **auditoría regulatoria de sesgos e impacto dispar ($\text{DIR} \ge 0.80$)** cruzando las decisiones con las columnas reservadas `CODE_GENDER`, `NAME_EDUCATION_TYPE`, `NAME_FAMILY_STATUS` y tramos de `EDAD_ANIOS`, (iii) la explicabilidad local y global mediante **SHAP** (*Top-5* factores por perfil) y (iv) la redacción de la **Ficha de Auditoría del Modelo (*Model Card*)**.
+
+---
+
+## 8. Limitaciones, Correcciones y Cierre de Fase 4
+
+El detalle completo se encuentra en [`ANEXO_CIERRE_FASE4.md`](ANEXO_CIERRE_FASE4.md). Esta sección resume los hallazgos que condicionan la transición a Fase 5.
+
+### 8.1 Limitaciones metodológicas
+
+1. **Early stopping sobre `val.parquet`:** el número de árboles del LightGBM candidato (929) se eligió monitoreando `val`. La partición sigue siendo disjunta a nivel de `SK_ID_CURR`, pero la evaluación es ligeramente optimista. Al reentrenar con 679 árboles fijos (media de `best_iter` de la CV) se obtuvo $\text{ROC-AUC}=0.78777$, una diferencia de $-0.00088$ frente a $0.78865$. La conclusión del Charter se mantiene.
+2. **La CV reportada no corresponde exactamente al modelo final:** `cross_validation.py` usa una configuración LightGBM de 450 árboles y `learning_rate=0.05`, mientras que el modelo final usa 1500 árboles y `learning_rate=0.03`. Al recalcular la CV con los hiperparámetros finales se obtuvo $\text{ROC-AUC}=0.78246 \pm 0.00245$ (vs. $0.78092 \pm 0.00268$ reportado). La tabla comparativa debe interpretarse como una referencia exploratoria.
+3. **Umbral 0.445 preliminar:** se optimizó sobre `val.parquet`; la Fase 5 lo reemplazará por un umbral OOF calculado sobre `train.parquet`. Además, los scores están afectados por `scale_pos_weight`, por lo que 0.445 raw equivale aproximadamente a una PD calibrada de 0.066–0.077; el umbral económico teórico es $150/(1800+150)=0.0769$.
+
+### 8.2 Excepciones de gobernanza
+
+| Variable | Regla de Fase 1 | Situación | Decisión |
+| :--- | :--- | :--- | :--- |
+| `NAME_TYPE_SUITE` | Excluir por defecto | Incluida | Se eliminará en el modelo final de Fase 5 |
+| `OCCUPATION_TYPE` | Permitida solo agregada | Incluida en crudo | Evaluar versión agregada o exclusión en Fase 5 |
+| `REGION_RATING_CLIENT` / `_W_CITY` | Permitida solo si paridad ≥ 0.8 | Incluidas; paridad exploratoria ≈ 0.55 | Prioridad alta en auditoría de Fase 5 |
+| `DAYS_BIRTH` / `EDAD_ANIOS` | Evaluar excluir/anonimizar por rangos | Duplicados lineales incluidos | Conservar una sola en el modelo final |
+| `EXT_SOURCE_*` | Auditoría de sesgo heredado en Fase 5 | Pendiente | Auditoría SHAP/paridad en Fase 5 |
+
+La ablación exploratoria (LightGBM, 679 árboles fijos, sin early stopping sobre `val`) muestra que excluir `NAME_TYPE_SUITE` cuesta aproximadamente $-0.0016$ AUC y $+\text{S/ }0.92$ por solicitud, mientras que excluir `OCCUPATION_TYPE` mejora la DIR de educación de 0.742 a 0.779, pero no alcanza 0.80. Excluir ambas variables no resuelve la equidad: educación queda en 0.758 y edad en 0.688. La evidencia completa está en `salida_fase4/tablas/ablacion_gobernanza_fase4.csv`.
+
+### 8.3 Correcciones de consistencia
+
+- Zona gris preliminar: se corrige de 26.44% / 73.56% a **26.68% / 73.32%**; no alcanza el 75% meta del *Business Case* y será redefinida en Fase 5.
+- Latencia: se reemplaza la afirmación “< 15 ms” por la medición real con `TestClient` (185–327 ms) y se traslada el *benchmark* con *warm-up* a Fase 6.
+- Se elimina del `README.md` el enlace al `GUION_EXPOSICION_FASE4_MODELADO.md`, eliminado en el commit `e388a27`.
+- Se añaden los comandos faltantes de `evaluate_statistical_tests.py` y `build_deliverables.py`.
+- Se corrige el inventario de tablas CSV en `DOCUMENTACION_FASE4_MODELADO.md`.
+
+### 8.4 Dictamen de cierre
+
+La Fase 4 se cierra con un **modelo candidato v1** técnicamente válido y reproducible. No se reentrena en esta fase. La Fase 5 (`SCRUM-36` a `SCRUM-42`) entrenará el modelo final, elegirá el umbral OOF, definirá la política de zona gris, auditará sesgos, calculará SHAP y emitirá la model card. Las excepciones de gobernanza quedan documentadas y se resolverán con evidencia en el modelo final.
 
 ---
 
