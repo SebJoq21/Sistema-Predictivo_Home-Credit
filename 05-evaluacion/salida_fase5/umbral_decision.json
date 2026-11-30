@@ -1,0 +1,44 @@
+{
+  "model": "modelo_final_lgbm.pkl",
+  "cost_matrix": {
+    "fn_pen": 1800.0,
+    "fp_pen": 150.0,
+    "review_pen": 5.0
+  },
+  "thresholds": {
+    "standard_050": 0.5,
+    "optimal_oof_raw": 0.445,
+    "optimal_oof_calibrated_pd": 0.0675,
+    "theoretical_pd": 0.0769,
+    "calibration_method": "Saerens-Elkan con weight = n_neg / n_pos",
+    "calibration_weight": 11.3871
+  },
+  "oof": {
+    "optimal_cost_per_applicant_pen": 81.2547,
+    "optimal_total_cost_pen": 19989300.0,
+    "approval_rate_at_optimal": 0.6645,
+    "roc_auc": 0.78273,
+    "pr_auc": 0.27335,
+    "ks": 0.42622
+  },
+  "val_confirmation": {
+    "metrics_at_optimal": {
+      "threshold": 0.445,
+      "roc_auc": 0.78784,
+      "pr_auc": 0.28784,
+      "ks": 0.43786,
+      "accuracy": 0.69715,
+      "precision": 0.17525,
+      "recall": 0.7424,
+      "f1": 0.28356,
+      "mcc": 0.25014,
+      "tn": 39191,
+      "fp": 17347,
+      "fn": 1279,
+      "tp": 3686,
+      "total_cost_pen": 4904250.0,
+      "cost_per_applicant_pen": 79.74
+    },
+    "approve_all_cost_per_applicant_pen": 145.31
+  }
+}

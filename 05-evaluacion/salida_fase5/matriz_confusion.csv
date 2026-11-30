@@ -1,0 +1,2 @@
+modelo,umbral,tn,fp,fn,tp,costo_total_pen,costo_por_solicitante_pen
+modelo_final_lgbm,0.455,39853,16685,1330,3635,4896750.0,79.6181

@@ -1,0 +1,166 @@
+{
+  "policy": {
+    "lower": 0.3584,
+    "upper": 0.5916,
+    "threshold_tau": 0.445
+  },
+  "dir": {
+    "CODE_GENDER": {
+      "atributo": "CODE_GENDER",
+      "dir": 0.8283,
+      "dir_bootstrap_mean": 0.8282,
+      "ci95_low": 0.8151,
+      "ci95_high": 0.8413,
+      "min_group_rate": 0.4853,
+      "max_group_rate": 0.5859,
+      "n_groups": 2,
+      "cumple_0_8": true
+    },
+    "NAME_EDUCATION_TYPE": {
+      "atributo": "NAME_EDUCATION_TYPE",
+      "dir": 0.6608,
+      "dir_bootstrap_mean": 0.6599,
+      "ci95_low": 0.6053,
+      "ci95_high": 0.7153,
+      "min_group_rate": 0.4399,
+      "max_group_rate": 0.6657,
+      "n_groups": 4,
+      "cumple_0_8": false
+    },
+    "NAME_FAMILY_STATUS": {
+      "atributo": "NAME_FAMILY_STATUS",
+      "dir": 0.7559,
+      "dir_bootstrap_mean": 0.7553,
+      "ci95_low": 0.7329,
+      "ci95_high": 0.7798,
+      "min_group_rate": 0.4846,
+      "max_group_rate": 0.6411,
+      "n_groups": 5,
+      "cumple_0_8": false
+    },
+    "AGE_GROUP": {
+      "atributo": "AGE_GROUP",
+      "dir": 0.606,
+      "dir_bootstrap_mean": 0.6056,
+      "ci95_low": 0.5887,
+      "ci95_high": 0.6231,
+      "min_group_rate": 0.3545,
+      "max_group_rate": 0.585,
+      "n_groups": 2,
+      "cumple_0_8": false
+    },
+    "REGION_RATING_CLIENT": {
+      "atributo": "REGION_RATING_CLIENT",
+      "dir": 0.5621,
+      "dir_bootstrap_mean": 0.5626,
+      "ci95_low": 0.5466,
+      "ci95_high": 0.5792,
+      "min_group_rate": 0.4122,
+      "max_group_rate": 0.7333,
+      "n_groups": 3,
+      "cumple_0_8": false
+    },
+    "OCCUPATION_TYPE": {
+      "atributo": "OCCUPATION_TYPE",
+      "dir": 0.3069,
+      "dir_bootstrap_mean": 0.2991,
+      "ci95_low": 0.2398,
+      "ci95_high": 0.3575,
+      "min_group_rate": 0.2141,
+      "max_group_rate": 0.6976,
+      "n_groups": 18,
+      "cumple_0_8": false
+    },
+    "NAME_INCOME_TYPE": {
+      "atributo": "NAME_INCOME_TYPE",
+      "dir": 0.6978,
+      "dir_bootstrap_mean": 0.6972,
+      "ci95_low": 0.6865,
+      "ci95_high": 0.7079,
+      "min_group_rate": 0.4785,
+      "max_group_rate": 0.6857,
+      "n_groups": 4,
+      "cumple_0_8": false
+    }
+  },
+  "verdict": {
+    "gender": true,
+    "education": false,
+    "age": false,
+    "note": "DIR < 0.80 se documenta como riesgo residual; no se declara equidad si no se cumple."
+  },
+  "proxy_top": [
+    {
+      "variable": "OCCUPATION_TYPE",
+      "en_modelo_final": false,
+      "gain_pct": 0.0,
+      "max_asociacion_protegida": 0.5763,
+      "atributo_protegido": "CODE_GENDER",
+      "metodo": "CramersV",
+      "riesgo_proxy": "alto"
+    },
+    {
+      "variable": "ORGANIZATION_TYPE",
+      "en_modelo_final": true,
+      "gain_pct": 7.4366,
+      "max_asociacion_protegida": 0.3208,
+      "atributo_protegido": "CODE_GENDER",
+      "metodo": "CramersV",
+      "riesgo_proxy": "alto"
+    },
+    {
+      "variable": "NAME_INCOME_TYPE",
+      "en_modelo_final": true,
+      "gain_pct": 0.0932,
+      "max_asociacion_protegida": 0.1675,
+      "atributo_protegido": "CODE_GENDER",
+      "metodo": "CramersV",
+      "riesgo_proxy": "medio"
+    },
+    {
+      "variable": "EXT_SOURCE_1",
+      "en_modelo_final": true,
+      "gain_pct": 1.5326,
+      "max_asociacion_protegida": 0.0933,
+      "atributo_protegido": "CODE_GENDER",
+      "metodo": "Eta2",
+      "riesgo_proxy": "bajo"
+    },
+    {
+      "variable": "EDAD_ANIOS",
+      "en_modelo_final": true,
+      "gain_pct": 0.6895,
+      "max_asociacion_protegida": 0.0932,
+      "atributo_protegido": "NAME_FAMILY_STATUS",
+      "metodo": "Eta2",
+      "riesgo_proxy": "bajo"
+    },
+    {
+      "variable": "DAYS_BIRTH",
+      "en_modelo_final": true,
+      "gain_pct": 0.9335,
+      "max_asociacion_protegida": 0.0932,
+      "atributo_protegido": "NAME_FAMILY_STATUS",
+      "metodo": "Eta2",
+      "riesgo_proxy": "bajo"
+    },
+    {
+      "variable": "REGION_RATING_CLIENT_W_CITY",
+      "en_modelo_final": true,
+      "gain_pct": 0.2645,
+      "max_asociacion_protegida": 0.0699,
+      "atributo_protegido": "NAME_EDUCATION_TYPE",
+      "metodo": "CramersV",
+      "riesgo_proxy": "bajo"
+    },
+    {
+      "variable": "REGION_RATING_CLIENT",
+      "en_modelo_final": true,
+      "gain_pct": 0.1048,
+      "max_asociacion_protegida": 0.0695,
+      "atributo_protegido": "NAME_EDUCATION_TYPE",
+      "metodo": "CramersV",
+      "riesgo_proxy": "bajo"
+    }
+  ]
+}
