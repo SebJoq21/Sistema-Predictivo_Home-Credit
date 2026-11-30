@@ -1,0 +1,77 @@
+{
+  "sample_n": 5000,
+  "n_features": 239,
+  "base_value": -0.705901,
+  "max_additivity_error": 0.0,
+  "top_global": [
+    {
+      "variable": "EXT_SOURCE_MEAN",
+      "mean_abs_shap": 0.271447
+    },
+    {
+      "variable": "EXT_SOURCE_PROD",
+      "mean_abs_shap": 0.208571
+    },
+    {
+      "variable": "ORGANIZATION_TYPE",
+      "mean_abs_shap": 0.127596
+    },
+    {
+      "variable": "CREDIT_TO_GOODS_RATIO",
+      "mean_abs_shap": 0.114838
+    },
+    {
+      "variable": "ANNUITY_TO_CREDIT_RATIO",
+      "mean_abs_shap": 0.110009
+    },
+    {
+      "variable": "AMT_ANNUITY",
+      "mean_abs_shap": 0.104701
+    },
+    {
+      "variable": "PREV_CNT_PAYMENT_MEAN",
+      "mean_abs_shap": 0.10332
+    },
+    {
+      "variable": "BUREAU_DEBT_RATIO_MEAN",
+      "mean_abs_shap": 0.094497
+    },
+    {
+      "variable": "INST_AMT_PAYMENT_SUM",
+      "mean_abs_shap": 0.088883
+    },
+    {
+      "variable": "OCCUPATION_GROUP",
+      "mean_abs_shap": 0.083823
+    },
+    {
+      "variable": "OWN_CAR_AGE",
+      "mean_abs_shap": 0.083384
+    },
+    {
+      "variable": "EXT_SOURCE_1",
+      "mean_abs_shap": 0.078853
+    },
+    {
+      "variable": "INST_LATE_RATIO",
+      "mean_abs_shap": 0.072817
+    },
+    {
+      "variable": "PREV_APP_CREDIT_RATIO_MEAN",
+      "mean_abs_shap": 0.072501
+    },
+    {
+      "variable": "PREV_AMT_ANNUITY_MEAN",
+      "mean_abs_shap": 0.071
+    }
+  ],
+  "profiles": [
+    "Aprobación automática",
+    "Jóvenes (≤30)",
+    "Pensionistas",
+    "Rechazo automático",
+    "Thin-file (sin buró)",
+    "Zona gris"
+  ],
+  "note": "SHAP en log-odds del modelo final; no usar como probabilidad sin calibrar."
+}
