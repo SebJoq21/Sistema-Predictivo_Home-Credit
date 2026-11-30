@@ -1,0 +1,61 @@
+{
+  "phase": "Fase 5 - Evaluación",
+  "status": "completada",
+  "model": {
+    "path": "models/modelo_final_lgbm.pkl",
+    "metadata": "models/metadata_inferencia_final.json",
+    "algorithm": "LightGBM",
+    "n_features": 239,
+    "n_estimators": 805,
+    "hash_sha256": "d10c630338f949a16d482fca884cc4e5ee9bdc240102ea5bbe7d58c87693c9cd",
+    "feature_config": "occupation_agrupada"
+  },
+  "decision_policy": {
+    "threshold_raw": 0.445,
+    "threshold_calibrated_pd": 0.0675,
+    "grey_zone": [0.3584, 0.5916],
+    "automation_rate_val": 0.7464,
+    "cost_per_applicant_pen_val": 59.2265,
+    "manual_review_cost_pen": 5.0,
+    "manual_review_alpha": 0.5
+  },
+  "metrics_val": {
+    "roc_auc": 0.78784,
+    "pr_auc": 0.28784,
+    "ks": 0.43786,
+    "mcc_at_opt": 0.25311,
+    "cost_per_applicant_pen_at_opt": 79.6181
+  },
+  "fairness": {
+    "gender_dir": 0.8283,
+    "education_dir": 0.6608,
+    "age_dir": 0.6060,
+    "verdict": "no aprobado para producción sin mitigación y revisión legal"
+  },
+  "governance": {
+    "excluded": ["CODE_GENDER", "NAME_EDUCATION_TYPE", "NAME_FAMILY_STATUS", "NAME_TYPE_SUITE"],
+    "occupation_type": "reemplazada por OCCUPATION_GROUP",
+    "region_rating_client": "incluida con monitoreo; DIR 0.5621",
+    "organization_type": "incluida; proxy de alto riesgo"
+  },
+  "handoff_artifacts": [
+    "05-evaluacion/05-EVALUACION.pdf",
+    "05-evaluacion/model_card.md",
+    "05-evaluacion/model_card.pdf",
+    "05-evaluacion/reporte_metricas.pdf",
+    "05-evaluacion/reporte_auditoria_sesgos.pdf",
+    "05-evaluacion/shap_report.pdf",
+    "05-evaluacion/salida_fase5/umbral_decision.json",
+    "05-evaluacion/salida_fase5/politica_decision.json",
+    "05-evaluacion/salida_fase5/final_feature_config.json",
+    "05-evaluacion/salida_fase5/shap_top5_por_perfil.csv",
+    "05-evaluacion/salida_fase5/shap_proxy_audit.csv"
+  ],
+  "next_phase_conditions": [
+    "No usar en producción sin mitigación de sesgos y aprobación legal.",
+    "Actualizar el servicio de inferencia con el modelo final y los umbrales de Fase 5.",
+    "Implementar validaciones de entrada y no registrar PII en logs.",
+    "Monitorear DIR, calibración y tasa de zona gris.",
+    "Evaluar exclusión de ORGANIZATION_TYPE y REGION_RATING_CLIENT en una iteración futura."
+  ]
+}
