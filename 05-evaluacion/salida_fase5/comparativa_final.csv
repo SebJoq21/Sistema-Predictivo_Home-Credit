@@ -1,0 +1,3 @@
+modelo,roc_auc,pr_auc,ks,costo_optimo_pen,n_features
+Candidato v1 (240 features),0.78865,0.2872,0.44086,79.3303,240
+Final Fase 5 (occupation_agrupada),0.78784,0.28784,0.43786,79.6181,239

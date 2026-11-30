@@ -1,0 +1,27 @@
+{
+  "model": "modelo_final_lgbm.pkl",
+  "feature_config": "occupation_agrupada",
+  "n_features": 239,
+  "best_params": {
+    "learning_rate": 0.028751410425172524,
+    "num_leaves": 28,
+    "max_depth": 8,
+    "min_child_samples": 121,
+    "subsample": 0.6983270783905833,
+    "colsample_bytree": 0.789943629105387,
+    "reg_alpha": 1.1273937997981012,
+    "reg_lambda": 12.032954711310595,
+    "min_data_per_group": 64,
+    "cat_smooth": 39.60660809801552,
+    "objective": "binary",
+    "metric": "auc",
+    "subsample_freq": 1,
+    "scale_pos_weight": 11.3871,
+    "random_state": 42,
+    "n_jobs": 4,
+    "verbose": -1
+  },
+  "n_estimators_final": 805,
+  "cv_final_roc_auc_mean": 0.78288,
+  "cv_final_roc_auc_std": 0.00227
+}
