@@ -65,7 +65,7 @@ El umbral 0.445–0.455 es una meseta estable. Se adopta **0.445 raw** como umbr
 
 ## 5. Curva de costo
 
-![Curva de costo esperado vs umbral.](figuras/F5_02_curva_costo_umbral.png)
+![Curva de costo esperado vs umbral.](../figuras/F5_02_curva_costo_umbral.png)
 
 La curva muestra un mínimo amplio entre 0.42 y 0.48. Esto reduce la sensibilidad a pequeñas variaciones del umbral y facilita el monitoreo operativo.
 

@@ -42,9 +42,9 @@ La suma de los valores SHAP más el `base_value` reproduce exactamente el score 
 
 Los scores externos (`EXT_SOURCE_MEAN`, `EXT_SOURCE_PROD`) dominan la explicación, seguidos por ratios financieros y comportamiento de pago. Esto es coherente con la lógica de riesgo crediticio: el historial externo y la capacidad de pago son los factores más determinantes.
 
-![SHAP summary global.](figuras/F5_07_shap_summary.png)
+![SHAP summary global.](../figuras/F5_07_shap_summary.png)
 
-![Importancia media absoluta SHAP.](figuras/F5_08_shap_bar_top15.png)
+![Importancia media absoluta SHAP.](../figuras/F5_08_shap_bar_top15.png)
 
 ---
 
@@ -67,15 +67,15 @@ Los scores externos (`EXT_SOURCE_MEAN`, `EXT_SOURCE_PROD`) dominan la explicaci�
 
 ### Caso aprobado
 
-![SHAP local caso aprobado.](figuras/F5_10_shap_waterfall_aprobado.png)
+![SHAP local caso aprobado.](../figuras/F5_10_shap_waterfall_aprobado.png)
 
 ### Caso en zona gris
 
-![SHAP local caso zona gris.](figuras/F5_10_shap_waterfall_zona_gris.png)
+![SHAP local caso zona gris.](../figuras/F5_10_shap_waterfall_zona_gris.png)
 
 ### Caso rechazado
 
-![SHAP local caso rechazado.](figuras/F5_10_shap_waterfall_rechazado.png)
+![SHAP local caso rechazado.](../figuras/F5_10_shap_waterfall_rechazado.png)
 
 En los tres casos, los scores externos y los ratios financieros explican la mayor parte de la decisión. El caso rechazado muestra una contribución negativa fuerte de `EXT_SOURCE_MEAN` y `EXT_SOURCE_PROD`, consistente con un perfil de mayor riesgo.
 

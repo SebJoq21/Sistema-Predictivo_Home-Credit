@@ -76,7 +76,7 @@ La Fase 4 dejó documentadas tres excepciones: `NAME_TYPE_SUITE`, `OCCUPATION_TY
 | Precision | 0.19424 | 0.17889 |
 | Costo S/ | 80.91 | **79.62** |
 
-![Matriz de confusión del modelo final.](figuras/F5_01_matriz_confusion.png)
+![Matriz de confusión del modelo final.](../figuras/F5_01_matriz_confusion.png)
 
 El modelo final es prácticamente equivalente al candidato v1 (ROC-AUC −0.00081, PR-AUC +0.00064, costo +S/0.29) y superior en gobernanza.
 
@@ -86,7 +86,7 @@ El modelo final es prácticamente equivalente al candidato v1 (ROC-AUC −0.0008
 
 El umbral teórico en PD calibrada es `150/(1800+150)=0.0769`. El umbral OOF raw es 0.445 y el calibrado 0.0675. La curva de costo muestra una meseta estable entre 0.42 y 0.48.
 
-![Curva de costo esperado vs umbral.](figuras/F5_02_curva_costo_umbral.png)
+![Curva de costo esperado vs umbral.](../figuras/F5_02_curva_costo_umbral.png)
 
 La política tricotómica es:
 
@@ -107,7 +107,7 @@ La política tricotómica es:
 
 La automatización en validación es 74.64%, aproximadamente 75%. La carga de revisión es de 2,029 casos/año (≈8 por día) y S/ 10,144/año.
 
-![Política de zona gris.](figuras/F5_03_politica_zona_gris.png)
+![Política de zona gris.](../figuras/F5_03_politica_zona_gris.png)
 
 ---
 
@@ -125,7 +125,7 @@ La automatización en validación es 74.64%, aproximadamente 75%. La carga de re
 
 El modelo cumple paridad de género, pero no la regla de cuatro quintos en la mayoría de atributos. Las brechas son consistentes con las diferencias de tasa base y con proxies socioeconómicos. No se declara equidad global.
 
-![Paridad por educación.](figuras/F5_05_paridad_educacion.png)
+![Paridad por educación.](../figuras/F5_05_paridad_educacion.png)
 
 **Proxies principales:** `ORGANIZATION_TYPE` (gain 7.44%, Cramér's V 0.3208 con género), `OCCUPATION_GROUP`, `NAME_INCOME_TYPE` y `REGION_RATING_CLIENT`. La auditoría completa está en `reporte_auditoria_sesgos.pdf`.
 
@@ -143,7 +143,7 @@ Se calcularon valores TreeSHAP exactos sobre 5,000 solicitudes. El error de adit
 | 4 | CREDIT_TO_GOODS_RATIO | 0.1148 |
 | 5 | ANNUITY_TO_CREDIT_RATIO | 0.1100 |
 
-![SHAP summary global.](figuras/F5_07_shap_summary.png)
+![SHAP summary global.](../figuras/F5_07_shap_summary.png)
 
 Los Top-5 por perfil están en `salida_fase5/shap_top5_por_perfil.csv`. Los scores externos dominan; `ORGANIZATION_TYPE` aparece en el Top-3 de casi todos los perfiles, lo que confirma su riesgo de proxy.
 

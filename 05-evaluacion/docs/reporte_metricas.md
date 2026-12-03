@@ -90,7 +90,7 @@ La desviación estándar de ROC-AUC (0.00227) es inferior al umbral de estabilid
 | Costo total | S/ 4,896,750 |
 | Costo por solicitante | **S/ 79.62** |
 
-![Matriz de confusión del modelo final en el umbral óptimo por costo.](figuras/F5_01_matriz_confusion.png)
+![Matriz de confusión del modelo final en el umbral óptimo por costo.](../figuras/F5_01_matriz_confusion.png)
 
 ---
 

@@ -77,4 +77,4 @@ La carga es operativamente manejable: aproximadamente 8 revisiones por día.
 
 Los límites L=0.3584 y U=0.5916 se eligieron sobre OOF con una banda de 25% de zona gris alrededor del umbral económico y minimizando el costo esperado con α=0.5. La confirmación en `val` produce 25.36% de zona gris. Los límites son preliminares y deben monitorearse.
 
-![Distribución de scores y política tricotómica.](figuras/F5_03_politica_zona_gris.png)
+![Distribución de scores y política tricotómica.](../figuras/F5_03_politica_zona_gris.png)

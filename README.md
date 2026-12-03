@@ -42,13 +42,13 @@ Proyecto CRISP-DM para estimar la probabilidad de incumplimiento (`TARGET=1`) de
 
 ## Entregables clave
 
-- `05-evaluacion/05-EVALUACION.pdf`: informe completo de evaluación.
-- `05-evaluacion/model_card.md` / `.pdf`: ficha de auditoría del modelo.
-- `05-evaluacion/reporte_metricas.pdf`: métricas y matriz de confusión.
-- `05-evaluacion/reporte_auditoria_sesgos.pdf`: auditoría de equidad.
-- `05-evaluacion/shap_report.pdf`: explicabilidad global y local.
-- `05-evaluacion/justificacion_umbral.docx`: justificación económica del umbral.
-- `05-evaluacion/reglas_zona_gris.docx`: reglas de revisión humana.
+- `05-evaluacion/docs/05-EVALUACION.pdf`: informe completo de evaluación.
+- `05-evaluacion/docs/model_card.md` / `.pdf`: ficha de auditoría del modelo.
+- `05-evaluacion/docs/reporte_metricas.pdf`: métricas y matriz de confusión.
+- `05-evaluacion/docs/reporte_auditoria_sesgos.pdf`: auditoría de equidad.
+- `05-evaluacion/docs/shap_report.pdf`: explicabilidad global y local.
+- `05-evaluacion/docs/justificacion_umbral.docx`: justificación económica del umbral.
+- `05-evaluacion/docs/reglas_zona_gris.docx`: reglas de revisión humana.
 - `models/modelo_final_lgbm.pkl`: modelo final serializado.
 - `models/metadata_inferencia_final.json`: contrato de inferencia para Fase 6.
 

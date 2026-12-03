@@ -84,8 +84,10 @@ def _format_inline_md(text: str) -> str:
 
 
 def build_pdf(md_name: str, pdf_name: str, title: str) -> None:
-    md_path = FASE5_DIR / md_name
-    pdf_path = FASE5_DIR / pdf_name
+    docs_dir = FASE5_DIR / "docs"
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    md_path = docs_dir / md_name
+    pdf_path = docs_dir / pdf_name
     print(f"[build_fase5] Renderizando {md_name} -> {pdf_name}", flush=True)
     lines = md_path.read_text(encoding="utf-8").splitlines()
     styles = getSampleStyleSheet()
@@ -205,7 +207,7 @@ def build_pdf(md_name: str, pdf_name: str, title: str) -> None:
             m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", line)
             if m:
                 caption_txt, rel_img = m.group(1), m.group(2)
-                img_path = (FASE5_DIR / rel_img).resolve()
+                img_path = (md_path.parent / rel_img).resolve()
                 if img_path.exists():
                     with PILImage.open(img_path) as im:
                         iw, ih = im.size
@@ -312,8 +314,10 @@ def build_pdf(md_name: str, pdf_name: str, title: str) -> None:
 
 
 def build_docx(md_name: str, docx_name: str) -> None:
-    md_path = FASE5_DIR / md_name
-    docx_path = FASE5_DIR / docx_name
+    docs_dir = FASE5_DIR / "docs"
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    md_path = docs_dir / md_name
+    docx_path = docs_dir / docx_name
     pandoc = shutil.which("pandoc") or r"C:\Users\SEBASTIAN\AppData\Local\Pandoc\pandoc.exe"
     if not Path(pandoc).exists():
         print(f"[build_fase5] Pandoc no disponible; se omite {docx_name}", flush=True)
@@ -322,7 +326,7 @@ def build_docx(md_name: str, docx_name: str) -> None:
     subprocess.run(
         [pandoc, str(md_path), "-o", str(docx_path), "--from", "markdown", "--to", "docx"],
         check=True,
-        cwd=str(FASE5_DIR),
+        cwd=str(docs_dir),
     )
     print(f"[build_fase5] DOCX generado: {docx_path}", flush=True)
 

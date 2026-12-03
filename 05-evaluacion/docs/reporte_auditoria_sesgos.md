@@ -33,7 +33,7 @@
 
 La diferencia refleja la distinta tasa base de mora entre grupos. La política de zona gris mejora la paridad respecto al umbral único, pero la brecha persiste. DIR = 0.8283, apenas por encima de 0.80.
 
-![Paridad por género.](figuras/F5_04_paridad_genero.png)
+![Paridad por género.](../figuras/F5_04_paridad_genero.png)
 
 ---
 
@@ -48,7 +48,7 @@ La diferencia refleja la distinta tasa base de mora entre grupos. La política d
 
 DIR = 0.6608. El gradiente es monotónico: a menor nivel educativo, menor aprobación automática. La variable educación está excluida del modelo, pero los proxies socioeconómicos (`ORGANIZATION_TYPE`, `NAME_INCOME_TYPE`, ocupación) trasladan parte de la brecha.
 
-![Paridad por educación.](figuras/F5_05_paridad_educacion.png)
+![Paridad por educación.](../figuras/F5_05_paridad_educacion.png)
 
 ---
 
@@ -61,7 +61,7 @@ DIR = 0.6608. El gradiente es monotónico: a menor nivel educativo, menor aproba
 | Ocupación | Low-skill laborers: 21.41% | Accountants: 69.76% | 0.3069 |
 | Tipo de ingreso | Working: 47.85% | Pensioner: 68.57% | 0.6978 |
 
-![Paridad por edad y región.](figuras/F5_06_paridad_edad_region.png)
+![Paridad por edad y región.](../figuras/F5_06_paridad_edad_region.png)
 
 La regulación de Fase 1 decía que `REGION_RATING_CLIENT` solo se permitía si la paridad era ≥ 0.80. Con DIR 0.5621, el modelo final **no cumple** esa regla. Se mantiene como proxy de riesgo macroeconómico, pero debe documentarse como excepción y monitorearse.
 

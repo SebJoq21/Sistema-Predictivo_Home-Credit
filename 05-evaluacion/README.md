@@ -32,14 +32,15 @@
 05-evaluacion/
 ├── README.md
 ├── fase5_evaluacion.ipynb
-├── 05_informe_evaluacion.md
-├── 05-EVALUACION.pdf
-├── reporte_metricas.md / .pdf
-├── reporte_auditoria_sesgos.md / .pdf
-├── shap_report.md / .pdf
-├── justificacion_umbral.md / .docx
-├── reglas_zona_gris.md / .docx
-├── model_card.md / .pdf
+├── docs/
+│   ├── 05_informe_evaluacion.md
+│   ├── 05-EVALUACION.pdf
+│   ├── reporte_metricas.md / .pdf
+│   ├── reporte_auditoria_sesgos.md / .pdf
+│   ├── shap_report.md / .pdf
+│   ├── justificacion_umbral.md / .docx
+│   ├── reglas_zona_gris.md / .docx
+│   └── model_card.md / .pdf
 ├── figuras/
 ├── scripts/
 └── salida_fase5/
@@ -127,7 +128,7 @@ Entregar a Fase 6:
 - `salida_fase5/final_feature_config.json`
 - `salida_fase5/umbral_decision.json`
 - `salida_fase5/politica_decision.json`
-- `model_card.md`
-- `reporte_auditoria_sesgos.pdf`
+- `docs/model_card.md`
+- `docs/reporte_auditoria_sesgos.pdf`
 - `shap_top5_por_perfil.csv`
 - `shap_proxy_audit.csv`
