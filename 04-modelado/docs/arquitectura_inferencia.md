@@ -43,7 +43,7 @@ flowchart LR
     DEC --> RESP["Respuesta JSON (latencia < 50 ms)\nprobabilidad_impago, decision,\nrequiere_revision_manual, top_factores"]
 ```
 
-![Diagrama de Arquitectura del Servicio de Inferencia](figuras/diagrama_arquitectura.png)
+![Diagrama de Arquitectura del Servicio de Inferencia](../figuras/diagrama_arquitectura.png)
 
 ---
 
@@ -51,12 +51,12 @@ flowchart LR
 
 | Componente | Tecnología / Archivo | Responsabilidad Técnica y Regulatoria |
 | :--- | :--- | :--- |
-| **Servidor ASGI y Capa REST** | `FastAPI 0.163` + `Uvicorn 0.54` ([`services/inference-service/main.py`](../services/inference-service/main.py)) | Expone los endpoints `/health`, `/model/info`, `/predict` (individual) y `/predict/batch` (lotes de hasta 500 solicitudes). |
+| **Servidor ASGI y Capa REST** | `FastAPI 0.163` + `Uvicorn 0.54` ([`services/inference-service/main.py`](../../services/inference-service/main.py)) | Expone los endpoints `/health`, `/model/info`, `/predict` (individual) y `/predict/batch` (lotes de hasta 500 solicitudes). |
 | **Validación de Esquema y Seguridad** | `Pydantic v2` (`CreditScoringRequest`, `BatchCreditScoringRequest`) | Valida tipos de entrada (`sk_id_curr > 0`), descarta campos no autorizados o intentos de inyección y convierte valores ausentes a `NaN` sin interrumpir la inferencia. |
-| **Filtro de Gobernanza y Equidad (SBS / Ley 29733)** | Función `_prepare_dataframe()` + [`models/metadata_inferencia.json`](../models/metadata_inferencia.json) | Fuerza el orden exacto de las **240 variables predictoras** (`227` numéricas `float32` + `13` categóricas con `CategoricalDtype` congelado en `train`) y bloquea la entrada de `CODE_GENDER`, `NAME_EDUCATION_TYPE` y `NAME_FAMILY_STATUS`. |
+| **Filtro de Gobernanza y Equidad (SBS / Ley 29733)** | Función `_prepare_dataframe()` + [`models/metadata_inferencia.json`](../../models/metadata_inferencia.json) | Fuerza el orden exacto de las **240 variables predictoras** (`227` numéricas `float32` + `13` categóricas con `CategoricalDtype` congelado en `train`) y bloquea la entrada de `CODE_GENDER`, `NAME_EDUCATION_TYPE` y `NAME_FAMILY_STATUS`. |
 | **Motor Predictivo en Memoria** | `LightGBM 4.7` (`models/modelo_candidato_lgbm.pkl`) | Se carga una sola vez en el evento `startup` del servidor (`_STATE["model"]`), permitiendo inferencias vectorizadas con latencia inferior a $20\text{ ms}$ por solicitud. |
 | **Segmentador de Zona Gris y Costo** | Función `_classify_decision()` | Clasifica la probabilidad $P(\text{TARGET}=1)$ en tres bandejas operativas: **Aprobación Automática**, **Zona Gris (Revisión Manual por Analista)** y **Rechazo Automático**, liberando $\approx 75\%$ de la carga manual según la meta del *Business Case*. |
-| **Contenerización Aislada** | [`services/inference-service/Dockerfile`](../services/inference-service/Dockerfile) + [`docker-compose.yml`](../docker-compose.yml) | Imagen `python:3.11-slim` con `libgomp1`, ejecución bajo usuario sin privilegios (`appuser`, UID `10001`), chequeo de salud (`HEALTHCHECK`) y montaje del directorio `./models` en modo solo lectura (`:ro`). |
+| **Contenerización Aislada** | [`services/inference-service/Dockerfile`](../../services/inference-service/Dockerfile) + [`docker-compose.yml`](../../docker-compose.yml) | Imagen `python:3.11-slim` con `libgomp1`, ejecución bajo usuario sin privilegios (`appuser`, UID `10001`), chequeo de salud (`HEALTHCHECK`) y montaje del directorio `./models` en modo solo lectura (`:ro`). |
 
 ---
 

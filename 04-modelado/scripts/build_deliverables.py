@@ -393,10 +393,12 @@ def _format_inline_md(text: str) -> str:
 
 
 def build_pdf_report() -> None:
-    """Genera `04-modelado/04-MODELADO.pdf` a partir de `04_informe_modelado.md`."""
-    print("[build_deliverables] Generando 04-modelado/04-MODELADO.pdf...", flush=True)
-    md_path = FASE4_DIR / "04_informe_modelado.md"
-    pdf_path = FASE4_DIR / "04-MODELADO.pdf"
+    """Genera `04-modelado/docs/04-MODELADO.pdf` a partir de `docs/04_informe_modelado.md`."""
+    print("[build_deliverables] Generando 04-modelado/docs/04-MODELADO.pdf...", flush=True)
+    docs_dir = FASE4_DIR / "docs"
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    md_path = docs_dir / "04_informe_modelado.md"
+    pdf_path = docs_dir / "04-MODELADO.pdf"
 
     lines = md_path.read_text(encoding="utf-8").splitlines()
 
@@ -525,7 +527,7 @@ def build_pdf_report() -> None:
             m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", line)
             if m:
                 caption_txt, rel_img = m.group(1), m.group(2)
-                img_path = (FASE4_DIR / rel_img).resolve()
+                img_path = (md_path.parent / rel_img).resolve()
                 if img_path.exists():
                     with PILImage.open(img_path) as im:
                         iw, ih = im.size
@@ -641,7 +643,7 @@ def build_pdf_report() -> None:
         doc.build(story)
         print(f"[build_deliverables] PDF generado exitosamente en {pdf_path}", flush=True)
     except PermissionError:
-        fallback_pdf = FASE4_DIR / "04-MODELADO_actualizado.pdf"
+        fallback_pdf = docs_dir / "04-MODELADO_actualizado.pdf"
         print(f"[build_deliverables] {pdf_path.name} está bloqueado por un lector PDF abierto. Guardando en {fallback_pdf.name}...", flush=True)
         doc_fb = SimpleDocTemplate(
             str(fallback_pdf),

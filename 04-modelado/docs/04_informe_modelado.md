@@ -8,15 +8,15 @@
 
 ## 1. Introducción y Alcance de la Fase 4
 
-La Fase 4 de la metodología CRISP-DM (**Modelado**) recibe los conjuntos certificados de la Fase 3 ([`train.parquet`](../data/processed/train.parquet) con $246,008$ solicitudes y [`val.parquet`](../data/processed/val.parquet) con $61,503$ solicitudes, disyuntos a nivel de cliente `SK_ID_CURR` y con una prevalencia exacta de mora del $8.0729\%$ y $8.0728\%$ respectivamente) para construir, ajustar y validar estadísticamente los algoritmos de clasificación supervisada que estiman la probabilidad de incumplimiento $P(\text{TARGET}=1 \mid \mathbf{x})$.
+La Fase 4 de la metodología CRISP-DM (**Modelado**) recibe los conjuntos certificados de la Fase 3 ([`train.parquet`](../../data/processed/train.parquet) con $246,008$ solicitudes y [`val.parquet`](../../data/processed/val.parquet) con $61,503$ solicitudes, disyuntos a nivel de cliente `SK_ID_CURR` y con una prevalencia exacta de mora del $8.0729\%$ y $8.0728\%$ respectivamente) para construir, ajustar y validar estadísticamente los algoritmos de clasificación supervisada que estiman la probabilidad de incumplimiento $P(\text{TARGET}=1 \mid \mathbf{x})$.
 
 En estricto cumplimiento del *Project Charter*, del *Business Case* y del cronograma oficial del proyecto (`Cronograma_CRISP-DM_Grupo_12.xlsx`, tareas **F4.1 a F4.6**), esta entrega cubre las cuatro rúbricas de CRISP-DM para la Fase 4 y el andamiaje técnico de inferencia:
 
 1. **4.1 Selección de las técnicas de modelado:** Justificación teórica y operativa de cuatro familias algorítmicas (`DummyClassifier` de control estadístico, `LogisticRegression` con `Pipeline` anti-leakage como *baseline* lineal, `LightGBM` y `XGBoost` como ensambles no lineales de árboles potenciados por gradiente con manejo nativo de valores faltantes y pesos de clase) junto con el análisis de sus presunciones matemáticas.
 2. **4.2 Diseño de pruebas (*Test Design*):** Protocolo de evaluación basado en Validación Cruzada Estratificada de $5$ pliegues (`5-Fold StratifiedKFold`) sobre `train.parquet` más evaluación *hold-out* en `val.parquet`, empleando las métricas obligatorias del Charter (`ROC-AUC`, `PR-AUC`, estadístico `KS`, `MCC` y costo financiero esperado con $\text{FN} = \text{S/ } 1,800$ y $\text{FP} = \text{S/ } 150$).
-3. **4.3 Construcción de los modelos y ajuste de parámetros:** Entrenamiento sobre las **$240$ variables predictoras autorizadas** en [`lista_features_final.csv`](../03-preparacion-datos/lista_features_final.csv) (excluyendo `CODE_GENDER`, `NAME_EDUCATION_TYPE` y `NAME_FAMILY_STATUS` conforme a la Ley N.° 29733 y la normativa SBS), estudio de sensibilidad de hiperparámetros, serialización de artefactos (`.pkl`) y extracción de los patrones predictivos (*Feature Importance* por ganancia de información y coeficientes estandarizados).
+3. **4.3 Construcción de los modelos y ajuste de parámetros:** Entrenamiento sobre las **$240$ variables predictoras autorizadas** en [`lista_features_final.csv`](../../03-preparacion-datos/lista_features_final.csv) (excluyendo `CODE_GENDER`, `NAME_EDUCATION_TYPE` y `NAME_FAMILY_STATUS` conforme a la Ley N.° 29733 y la normativa SBS), estudio de sensibilidad de hiperparámetros, serialización de artefactos (`.pkl`) y extracción de los patrones predictivos (*Feature Importance* por ganancia de información y coeficientes estandarizados).
 4. **4.4 Evaluación técnica de los modelos y revisión de parámetros:** Comparativa integral entre algoritmos, análisis de la brecha de generalización ($\Delta\text{AUC}_{\text{train-val}}$), verificación de la meta del *Project Charter* ($\text{ROC-AUC} \ge 0.75$) y selección del modelo candidato principal para la Fase 5.
-5. **Andamiaje de Inferencia (Tareas F4.4–F4.6):** Diseño arquitectónico, implementación inicial del microservicio REST con `FastAPI` ([`services/inference-service/main.py`](../services/inference-service/main.py)) y configuración de contenedores ([`Dockerfile`](../services/inference-service/Dockerfile) y [`docker-compose.yml`](../docker-compose.yml)).
+5. **Andamiaje de Inferencia (Tareas F4.4–F4.6):** Diseño arquitectónico, implementación inicial del microservicio REST con `FastAPI` ([`services/inference-service/main.py`](../../services/inference-service/main.py)) y configuración de contenedores ([`Dockerfile`](../../services/inference-service/Dockerfile) y [`docker-compose.yml`](../../docker-compose.yml)).
 
 ### 1.1 Resumen de Insumos Certificados de la Fase 3
 
@@ -75,7 +75,7 @@ La selección de las técnicas supervisadas y la estrategia para el desbalance d
 De acuerdo con la guía metodológica CRISP-DM, cada técnica impone presunciones sobre la estructura de los datos que determinan su diseño de preprocesamiento:
 
 1. **Presunciones de la Regresión Logística (`M1`):**
-   * **Ausencia de valores faltantes (`NaN`) y sensibilidad a la escala:** La optimización por cuasi-Newton (`L-BFGS`) no admite valores `NaN` y la penalización $L_2$ ($\lambda \lVert \mathbf{w} \rVert_2^2$) exige que todas las variables tengan media $0$ y varianza unitaria. Por ello —y cumpliendo la Regla 6 del [`checklist_leakage.md`](../03-preparacion-datos/checklist_leakage.md)— se construyó un `sklearn.pipeline.Pipeline` + `ColumnTransformer` que aplica `SimpleImputer(strategy="median")` + `StandardScaler()` a las $227$ variables numéricas y `OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1)` + `StandardScaler()` a las $13$ categóricas, ajustando los parámetros estadísticos **exclusivamente dentro de `train`** (o dentro de cada pliegue de entrenamiento en validación cruzada).
+   * **Ausencia de valores faltantes (`NaN`) y sensibilidad a la escala:** La optimización por cuasi-Newton (`L-BFGS`) no admite valores `NaN` y la penalización $L_2$ ($\lambda \lVert \mathbf{w} \rVert_2^2$) exige que todas las variables tengan media $0$ y varianza unitaria. Por ello —y cumpliendo la Regla 6 del [`checklist_leakage.md`](../../03-preparacion-datos/docs/checklist_leakage.md)— se construyó un `sklearn.pipeline.Pipeline` + `ColumnTransformer` que aplica `SimpleImputer(strategy="median")` + `StandardScaler()` a las $227$ variables numéricas y `OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1)` + `StandardScaler()` a las $13$ categóricas, ajustando los parámetros estadísticos **exclusivamente dentro de `train`** (o dentro de cada pliegue de entrenamiento en validación cruzada).
    * **Linealidad en el logit y no multicolinealidad:** Asume que $\ln\left(\frac{p}{1-p}\right) = \beta_0 + \mathbf{x}^\top\boldsymbol{\beta}$ es aditivo y lineal. En nuestro dataset existen bloques altamente colineales (p. ej., `AMT_CREDIT` con `AMT_GOODS_PRICE`, y las tripletas `AVG`/`MEDI`/`MODE` de vivienda), lo que provoca coeficientes de signo opuesto que se compensan entre sí en el modelo lineal.
 2. **Presunciones de `LightGBM` (`M2`) y `XGBoost` (`M3`):**
    * **Ausencia informativa (MNAR/MAR) sin imputación:** En la Fase 3 se demostró con pruebas $\chi^2$ ($p < 10^{-70}$) que la ausencia de datos no es aleatoria. Tanto `LightGBM` como `XGBoost` evalúan en cada nodo si enviar los `NaN` a la rama izquierda o derecha maximiza la ganancia de información, complementándose con las $24$ banderas binarias `FALTA_*` y los indicadores de cobertura `TIENE_BUREAU`, `TIENE_PREV_APP` y `TIENE_TARJETA`.
@@ -108,7 +108,7 @@ La siguiente matriz especifica los casos de prueba ejecutados y su dictamen téc
 | **`TC-06`** | **Resiliencia ante Ausencia Informativa** | Evaluar solicitudes con hasta $100\%$ de ausencia en buró o vivienda (`FALTA_*`). | Cero excepciones de cómputo en inferencia; enrutamiento determinista de `NaN`. | $0$ errores de imputación; árboles de histogramas enrutan `NaN` a rama óptima nativa. | **APROBADO (PASS)** |
 | **`TC-07`** | **Reducción de Costo Financiero** | Evaluar matriz asimétrica ($\text{FN}=\text{S/ }1,800$, $\text{FP}=\text{S/ }150$) en umbral óptimo $\tau^*$. | Reducción de pérdida esperada $\ge 30\%$ frente al costo pasivo base ($\text{S/ }145.31$). | Pérdida esperada mínima $\text{S/ }79.33$ por solicitud (**reducción del $45.41\%$**). | **APROBADO (PASS)** |
 
-### 3.3 Protocolo de Métricas Técnicas y Financieras de Evaluación ([`utils/custom_metrics.py`](../utils/custom_metrics.py))
+### 3.3 Protocolo de Métricas Técnicas y Financieras de Evaluación ([`utils/custom_metrics.py`](../../utils/custom_metrics.py))
 
 | Métrica | Definición / Propósito Analítico | Criterio de Éxito (Charter / Business Case) |
 | :--- | :--- | :--- |
@@ -174,7 +174,7 @@ La evaluación sobre los $5$ pliegues de `train.parquet` ($49,201\text{--}49,202
 | **`LightGBM` (Candidato)** | **$0.77801$** | **$0.77895$** | **$0.78380$** | $0.78367$ | **$0.78017$** | **$0.78092 \pm 0.00268$** | **$0.27206 \pm 0.00805$** | **$0.42383 \pm 0.00607$** | **$0.25325$** | **Sí** |
 | **`XGBoost` (Candidato)** | $0.77840$ | $0.77874$ | $0.78092$ | **$0.78451$** | $0.77981$ | $0.78048 \pm 0.00246$ | $0.26951 \pm 0.00808$ | $0.42391 \pm 0.00454$ | $0.25060$ | **Sí** |
 
-![Fig. 4. Estabilidad de ROC-AUC y PR-AUC en los 5 pliegues de validación cruzada estratificada.](figuras/F04_boxplots_cv5fold.png)
+![Fig. 4. Estabilidad de ROC-AUC y PR-AUC en los 5 pliegues de validación cruzada estratificada.](../figuras/F04_boxplots_cv5fold.png)
 
 ### 5.2 Tabla Maestra Comparativa en Validación Hold-Out (`comparativa_modelos.csv`)
 
@@ -200,11 +200,11 @@ Evaluando los modelos entrenados sobre el $100\%$ de `train.parquet` frente al c
 | **Reducción de Pérdida Esperada vs. Sin Modelo** | $0.00\%$ | $-41.72\%$ | $-45.12\%$ | **$-45.41\%$** |
 | **Tiempo de Entrenamiento Full (`train.parquet`)** | $0.03\text{ s}$ | $19.39\text{ s}$ | $242.09\text{ s}$ | **$74.10\text{ s}$** |
 
-![Fig. 1. Curvas ROC comparativas en el conjunto de validación hold-out.](figuras/F01_curvas_roc_comparativa.png)
+![Fig. 1. Curvas ROC comparativas en el conjunto de validación hold-out.](../figuras/F01_curvas_roc_comparativa.png)
 
-![Fig. 2. Curvas Precision-Recall comparativas frente a la tasa base de mora (8.07%).](figuras/F02_curvas_pr_comparativa.png)
+![Fig. 2. Curvas Precision-Recall comparativas frente a la tasa base de mora (8.07%).](../figuras/F02_curvas_pr_comparativa.png)
 
-![Fig. 3. Curva Kolmogorov-Smirnov (KS) del modelo candidato LightGBM en validación.](figuras/F03_curva_ks_lgbm.png)
+![Fig. 3. Curva Kolmogorov-Smirnov (KS) del modelo candidato LightGBM en validación.](../figuras/F03_curva_ks_lgbm.png)
 
 ### 5.3 Patrones Predictivos Extraídos e Importancia de Variables por Familia Relacional
 
@@ -228,9 +228,9 @@ El análisis de la ganancia de información acumulada (*Gain*) en los $929$ árb
 3. **Estructura financiera del préstamo (`ANNUITY_TO_CREDIT_RATIO` #4 con $3.12\%$ y `CREDIT_TO_GOODS_RATIO` #6 con $1.76\%$):** Un ratio alto entre el monto financiado y el precio real del bien (`CREDIT_TO_GOODS_RATIO` $> 1$, indicando sobre-financiamiento o comisiones capitalizadas) incrementa marcadamente la probabilidad de impago.
 4. **Comportamiento histórico real en otros burós y en Home Credit (`BUREAU_DEBT_RATIO_MEAN` #7 con $1.70\%$, `PREV_CNT_PAYMENT_MEAN` #11 con $1.36\%$, `INST_LATE_RATIO` #14 con $1.25\%$ y `CC_UTILIZATION_MAX` #22 con $0.83\%$):** El $33.06\%$ del poder predictivo total proviene directamente de las tablas transaccionales secundarias (`bureau`, `previous_application`, `POS_CASH`, `installments` y `credit_card`), validando el objetivo de alcance del *Project Charter* de sustituir reglas rígidas por un perfil integral de comportamiento de pago.
 
-![Fig. 5. Top 25 variables determinantes del riesgo crediticio en LightGBM (% Gain).](figuras/F05_importancia_variables_top25.png)
+![Fig. 5. Top 25 variables determinantes del riesgo crediticio en LightGBM (% Gain).](../figuras/F05_importancia_variables_top25.png)
 
-![Fig. 6. Distribución de scores predichos por clase y segmentación preliminar de la zona gris.](figuras/F06_distribucion_scores_clases.png)
+![Fig. 6. Distribución de scores predichos por clase y segmentación preliminar de la zona gris.](../figuras/F06_distribucion_scores_clases.png)
 
 ### 5.4 Justificación de Selección del Modelo Ganador (`LightGBM`) para Fase 5 y Fase 6
 
@@ -258,7 +258,7 @@ En el modelado de riesgo crediticio bancario sujeto a las directivas de la SBS y
 | **`XGBoost` (Candidato)** | $0.17357$ | $0.06594$ | $0.37614$ | $0.07258$ | Árboles depth-wise; excelente ajuste tras corrección bayesiana. |
 | **`LightGBM` (Candidato Ganador)** | **$0.16331$** | **$0.06596$** | $0.35605$ | $0.06824$ | **Menor error cuadrático global en Raw y Calibrado**, superando ampliamente al Dummy ($0.06596$ vs. $0.08073$). |
 
-![Fig. 7. Curvas de calibración operativa (Raw Scores) y calibración bayesiana frente a la tasa real de mora (8.07%).](figuras/F07_curvas_calibracion_brier.png)
+![Fig. 7. Curvas de calibración operativa (Raw Scores) y calibración bayesiana frente a la tasa real de mora (8.07%).](../figuras/F07_curvas_calibracion_brier.png)
 
 ### 5.6 Pruebas de Significancia Estadística entre Modelos (Validación Cruzada 5-Fold)
 
@@ -276,13 +276,13 @@ Para validar si las diferencias observadas en validación cruzada estratificada 
 
 Siguiendo el cronograma de la Fase 4, se diseñó y construyó el borrador funcional del servicio de inferencia contenedorizado (documentado en detalle en [`04-modelado/arquitectura_inferencia.md`](arquitectura_inferencia.md)):
 
-![Fig. 8. Diagrama de arquitectura del prototipo de inferencia contenedorizado.](figuras/diagrama_arquitectura.png)
+![Fig. 8. Diagrama de arquitectura del prototipo de inferencia contenedorizado.](../figuras/diagrama_arquitectura.png)
 
-1. **Servicio REST en Python ([`services/inference-service/main.py`](../services/inference-service/main.py) — Tarea F4.5):**
-   * Implementado sobre `FastAPI` y `Pydantic v2`, carga en el arranque (`startup`) el modelo `models/modelo_candidato_lgbm.pkl` y el contrato [`models/metadata_inferencia.json`](../models/metadata_inferencia.json).
+1. **Servicio REST en Python ([`services/inference-service/main.py`](../../services/inference-service/main.py) — Tarea F4.5):**
+   * Implementado sobre `FastAPI` y `Pydantic v2`, carga en el arranque (`startup`) el modelo `models/modelo_candidato_lgbm.pkl` y el contrato [`models/metadata_inferencia.json`](../../models/metadata_inferencia.json).
    * Expone cuatro rutas operativas: `GET /health` (chequeo de disponibilidad), `GET /model/info` (gobernanza, métricas certificadas, variables excluidas por Ley N.° 29733 y Top-10 variables por Gain), `POST /predict` (calificación individual; las mediciones preliminares con `TestClient` registraron 80–327 ms según la ejecución por el *overhead* de la prueba, por lo que el *benchmark* con *warm-up* se realizará en Fase 6) y `POST /predict/batch` (calificación por lotes de hasta $500$ solicitudes).
    * Aplica la regla preliminar de decisión tricotómica: **Aprobación Automática** ($p < 0.35$), **Zona Gris — Revisión Manual** ($0.35 \le p \le 0.60$, que aísla el **$26.68\%$** de las solicitudes de `val.parquet` y automatiza el **$73.32\%$** de la cartera) y **Rechazo Automático** ($p > 0.60$). Esta política es preliminar: no alcanza el 75% meta del *Business Case* y será reemplazada por la política óptima de Fase 5.
-2. **Contenerización Reproducible ([`services/inference-service/Dockerfile`](../services/inference-service/Dockerfile) y [`docker-compose.yml`](../docker-compose.yml) — Tarea F4.6):**
+2. **Contenerización Reproducible ([`services/inference-service/Dockerfile`](../../services/inference-service/Dockerfile) y [`docker-compose.yml`](../../docker-compose.yml) — Tarea F4.6):**
    * Basada en `python:3.11-slim` con `libgomp1`, usuario sin privilegios (`appuser`, UID `10001`), chequeo de salud automático (`HEALTHCHECK`) y montaje del volumen `./models:/app/models:ro` en modo de solo lectura.
 
 ---
