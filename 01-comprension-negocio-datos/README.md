@@ -23,14 +23,14 @@ Fuera de alcance: `application_test.csv` (Project Charter, límites).
 | Archivo | Cubre PDF Sec. | Entregable cronograma |
 |---|---|---|
 | `01_EDA_application_train.ipynb` (23 celdas: 1-5 base + 6-10 nuevas; Sec 8 en 8.1/8.2/8.3/8.4) | 6.2, 7.2, 10 | `eda_inicial.ipynb` |
-| `00_alineamiento-negocio.md` | 1, 2, 3, 4 | trazabilidad a `Compresion_de_Negocio.docx` |
+| `docs/00_alineamiento-negocio.md` | 1, 2, 3, 4 | trazabilidad a `Compresion_de_Negocio.docx` |
 | `diccionario_datos_anotado.csv` (219 filas) | 6.2 | `diccionario_datos_anotado.xlsx` |
 | `lista_variables_sensibles.csv` | 7.1, 11.1 | `lista_variables_sensibles.xlsx` |
-| `02_EDA_tablas_secundarias.md` | 6.2 | base Fase 2 (agregación) |
-| `03_informe-calidad-datos.md` | 7.2, 8.3 | justifica no-imputación |
-| `04_criterios-exito.md` | 5, 10, 11 | ROC/PR-AUC/KS/MCC + umbral costo |
-| `05_riesgos-supuestos-restricciones.md` | 6, 7, 8 | RAM, leakage, Ley 29733/SBS |
-| `06_checklist-cierre-fase1.md` + `reporte_eda_inicial.pdf` (export) | 12 | cierre 22/09 |
+| `docs/02_EDA_tablas_secundarias.md` | 6.2 | base Fase 2 (agregación) |
+| `docs/03_informe-calidad-datos.md` | 7.2, 8.3 | justifica no-imputación |
+| `docs/04_criterios-exito.md` | 5, 10, 11 | ROC/PR-AUC/KS/MCC + umbral costo |
+| `docs/05_riesgos-supuestos-restricciones.md` | 6, 7, 8 | RAM, leakage, Ley 29733/SBS |
+| `docs/06_checklist-cierre-fase1.md` + `docs/Compresion-negocio.pdf` | 12 | cierre 22/09 |
 
 ## Reglas Fase 1 (no negociables)
 
