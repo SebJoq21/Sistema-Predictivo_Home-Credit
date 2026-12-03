@@ -4,10 +4,11 @@
 
 | Informe | Rúbrica | Contenido |
 |---|---|---|
-| `00_recopilacion.md` | 2.1 | Orígenes, fuentes, inventario verificado (filas/llaves/grano) |
-| `01_descripcion_datos.md` | 2.2 | Cantidad, tipos, codificación + checklist legal/ética Ley 29733 + sesgos |
-| `02_exploracion_EDA.md` | 2.3 | Continuos, categóricos (chi2), ordinales (Spearman), uni/multi/dimensional + 6 hipótesis |
-| `03_calidad_datos.md` | 2.4 | 8 dimensiones + plan de saneamiento para el grupo de Preparación |
+| `docs/00_recopilacion.md` | 2.1 | Orígenes, fuentes, inventario verificado (filas/llaves/grano) |
+| `docs/01_descripcion_datos.md` | 2.2 | Cantidad, tipos, codificación + checklist legal/ética Ley 29733 + sesgos |
+| `docs/02_exploracion_EDA.md` | 2.3 | Continuos, categóricos (chi2), ordinales (Spearman), uni/multi/dimensional + 6 hipótesis |
+| `docs/03_calidad_datos.md` | 2.4 | 8 dimensiones + plan de saneamiento para el grupo de Preparación |
+| `docs/ENTREGA_Fase2_Comprension_de_Datos_Grupo12.pdf` | 2.1–2.4 | Informe final compilado de la Fase 2 en PDF |
 
 ## Cifras ancla (verificadas por código 11/10/2026)
 - Principal 307.511 × 122, mora 8.07% (24.825), `SK_ID_CURR` único, 0 duplicados.
