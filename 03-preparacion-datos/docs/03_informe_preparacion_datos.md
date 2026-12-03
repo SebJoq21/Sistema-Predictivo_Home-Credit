@@ -109,7 +109,7 @@ En `application_train`, **$67$ de las $122$ columnas** presentan valores nulos (
 | 23 | `FALTA_EXT_SOURCE_3` | 1 | $19.8253\%$ |
 | 24 | `FALTA_AMT_REQ_CREDIT_BUREAU_HOUR` | 6 (`HOUR`, `DAY`, `WEEK`, `MON`, `QRT`, `YEAR`) | $13.5016\%$ |
 
-![Fig. 1. Top 20 de columnas con más nulos en application_train.](figuras/F_nulos_top20.png)
+![Fig. 1. Top 20 de columnas con más nulos en application_train.](../figuras/F_nulos_top20.png)
 
 ### 3.2 Patrón de datos faltantes (`faltantes_vs_target.csv` y `faltantes_por_fila.csv`)
 
@@ -120,11 +120,11 @@ La prueba $\chi^2$ de independencia entre el indicador de ausencia y `TARGET` co
 * **Ocupación (`OCCUPATION_TYPE`, $31.35\%$ de nulos):** Cuando falta, la mora baja a **$6.513\%$** frente a **$8.785\%$** cuando se declara ($\Delta = -2.272\text{ pp}$, $p = 4.80 \times 10^{-102}$), ya que incluye al segmento de pensionistas/jubilados con menor riesgo.
 * **Cantidad de nulos por solicitud (`faltantes_por_fila.csv`):** Las solicitudes con $0$ nulos ($8,602$ filas) tienen una mora de **$6.115\%$**, las de $(0, 5]$ nulos ($68,829$ filas) tienen **$6.733\%$**, mientras que las solicitudes con más de $40$ campos vacíos ($151,167$ filas) alcanzan una mora de **$9.208\%$**.
 
-![Fig. 2. Correlación entre indicadores de ausencia.](figuras/F_patron_faltantes_corr.png)
+![Fig. 2. Correlación entre indicadores de ausencia.](../figuras/F_patron_faltantes_corr.png)
 
-![Fig. 3. Tasa de mora con el valor ausente y presente.](figuras/F_faltante_vs_target.png)
+![Fig. 3. Tasa de mora con el valor ausente y presente.](../figuras/F_faltante_vs_target.png)
 
-![Fig. 4. Nulos por solicitud vs tasa de mora.](figuras/F_nulos_por_fila.png)
+![Fig. 4. Nulos por solicitud vs tasa de mora.](../figuras/F_nulos_por_fila.png)
 
 ### 3.3 Valores atípicos y topeo al percentil 99.9 (`atipicos_application_train.csv` y `topeo_antes_despues.csv`)
 
@@ -140,11 +140,11 @@ La prueba $\chi^2$ de independencia entre el indicador de ausencia y `TARGET` co
 
 *(Nota: Al acotar los $278$ ingresos mayores a $900,000$, la desviación estándar cae en un $61.2\%$ sin perder ninguna observación).*
 
-![Fig. 5. Porcentaje de valores fuera de 3x IQR por variable.](figuras/F_atipicos_pct.png)
+![Fig. 5. Porcentaje de valores fuera de 3x IQR por variable.](../figuras/F_atipicos_pct.png)
 
-![Fig. 6. DAYS_EMPLOYED sin el centinela, en años de empleo.](figuras/F_days_employed.png)
+![Fig. 6. DAYS_EMPLOYED sin el centinela, en años de empleo.](../figuras/F_days_employed.png)
 
-![Fig. 7. Ingreso antes y después del topeo al percentil 99.9.](figuras/F_ingreso_antes_despues.png)
+![Fig. 7. Ingreso antes y después del topeo al percentil 99.9.](../figuras/F_ingreso_antes_despues.png)
 
 ### 3.4 Datos duplicados (`duplicados_application_train.csv` y `duplicados_secundarias.csv`)
 
