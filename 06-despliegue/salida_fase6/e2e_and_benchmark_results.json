@@ -1,0 +1,62 @@
+{
+  "tests": {
+    "health_check": "PASS",
+    "model_info": "PASS",
+    "predict_tricotomico": "PASS",
+    "predict_resiliencia_nan": "PASS",
+    "rechazo_pii_ley_29733": "PASS",
+    "predict_batch_50": "PASS",
+    "auditoria_logs_sin_pii": "PASS"
+  },
+  "profiles": {
+    "APROBAR_AUTOMATICO": {
+      "sk_id_curr": 396899,
+      "probabilidad_impago": 0.30251,
+      "probabilidad_default_calibrada": 0.03669,
+      "decision": "APROBAR_AUTOMATICO",
+      "requiere_revision_manual": false,
+      "latencia_ms": 136.21
+    },
+    "RECHAZAR_AUTOMATICO": {
+      "sk_id_curr": 220127,
+      "probabilidad_impago": 0.67544,
+      "probabilidad_default_calibrada": 0.15452,
+      "decision": "RECHAZAR_AUTOMATICO",
+      "requiere_revision_manual": false,
+      "latencia_ms": 70.991
+    },
+    "ZONA_GRIS_REVISION_MANUAL": {
+      "sk_id_curr": 345558,
+      "probabilidad_impago": 0.3753,
+      "probabilidad_default_calibrada": 0.05011,
+      "decision": "ZONA_GRIS_REVISION_MANUAL",
+      "requiere_revision_manual": true,
+      "latencia_ms": 75.149
+    }
+  },
+  "benchmark": {
+    "single_predict_n": 100,
+    "warmup_calls": 10,
+    "single_e2e_ms": {
+      "mean": 85.23,
+      "p50": 80.73,
+      "p95": 105.59,
+      "p99": 140.68,
+      "min": 73.3,
+      "max": 145.5
+    },
+    "single_server_ms": {
+      "mean": 80.22,
+      "p50": 76.34,
+      "p95": 101.26,
+      "p99": 113.81
+    },
+    "batch_50_e2e_ms": {
+      "n_runs": 10,
+      "mean": 110.62,
+      "p50": 105.0,
+      "p95": 134.95,
+      "ms_per_applicant": 2.21
+    }
+  }
+}
