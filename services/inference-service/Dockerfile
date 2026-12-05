@@ -7,8 +7,8 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     MODELS_DIR=/app/models \
-    MODEL_FILENAME=modelo_candidato_lgbm.pkl \
-    METADATA_FILENAME=metadata_inferencia.json
+    MODEL_FILENAME=modelo_final_lgbm.pkl \
+    METADATA_FILENAME=metadata_inferencia_final.json
 
 # Instalar libgomp1 requerido por LightGBM / XGBoost en contenedores Linux slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
