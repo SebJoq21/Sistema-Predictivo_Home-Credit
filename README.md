@@ -161,7 +161,8 @@ La suite [`06-despliegue/scripts/test_e2e_inference.py`](06-despliegue/scripts/t
 
 * **Datos y ML:** Python 3.11, Pandas, NumPy, PyArrow (Parquet), Scikit-Learn, LightGBM, XGBoost, SciPy.
 * **Optimización y Explicabilidad:** Optuna, SHAP, calibración bayesiana Saerens-Elkan.
-* **Serving y MLOps:** FastAPI, Uvicorn, Pydantic v2, Docker, Docker Compose (contenedor no-root, volumen `:ro`, `HEALTHCHECK`).
+* **Serving y MLOps:** FastAPI, Uvicorn, Pydantic v2, Docker, Docker Compose (contenedor no-root, volumen `:ro`, `HEALTHCHECK`), despliegue en **Render** (`render.yaml`).
+* **Frontend Demo:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons (listo para **Vercel** en `frontend/`).
 * **Visualización y Reportes:** Matplotlib, Seaborn, Jupyter, ReportLab.
 
 ---
@@ -177,7 +178,19 @@ docker compose up --build
 * Documentación interactiva OpenAPI (Swagger): `http://localhost:8000/docs`
 * Health check: `http://localhost:8000/health`
 
-### 2. Ejecutar Pruebas E2E y Benchmark de Latencia
+### 2. Levantar la Interfaz Web Interactiva (local o Vercel)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+* Abre `http://localhost:5173` (consume la API en `VITE_API_URL`, por defecto `http://localhost:8000`).
+* Incluye perfiles de prueba en 1 clic (*Bajo Riesgo*, *Zona Gris*, *Alto Riesgo* y *Prueba PII Ley 29733*) y controles interactivos para las variables Top SHAP.
+* **Despliegue en la nube (Render + Vercel):** ver guía completa en [`06-despliegue/docs/guia_despliegue_render_vercel.md`](06-despliegue/docs/guia_despliegue_render_vercel.md).
+
+### 3. Ejecutar Pruebas E2E y Benchmark de Latencia
 
 ```powershell
 python -m venv .venv
@@ -187,7 +200,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe 06-despliegue\scripts\test_e2e_inference.py
 ```
 
-### 3. Reproducir el Pipeline Completo de Datos, Modelado y Evaluación
+### 4. Reproducir el Pipeline Completo de Datos, Modelado y Evaluación
 
 <details>
 <summary>Ver comandos paso a paso (Fases 3, 4 y 5)</summary>
@@ -226,10 +239,12 @@ python -m venv .venv
 ├── 04-modelado/                    # Baseline, GBDT, CV 5-Fold, tests estadísticos y figuras
 ├── 05-evaluacion/                  # Ablación, zona gris, auditoría de sesgos, SHAP y Model Card
 ├── 06-despliegue/                  # Informe de despliegue, plan de monitoreo y pruebas E2E
+├── frontend/                       # Demo interactiva (React + Vite + Tailwind, lista para Vercel)
 ├── models/                         # Modelo final (modelo_final_lgbm.pkl) y metadata JSON
-├── services/inference-service/     # Microservicio FastAPI + Dockerfile
+├── services/inference-service/     # Microservicio FastAPI + Dockerfile (listo para Render)
 ├── utils/                          # Métricas personalizadas y optimización de memoria
 ├── docker-compose.yml              # Orquestación local reproducible
+├── render.yaml                     # Blueprint de despliegue Docker en Render
 └── requirements-dev.txt            # Dependencias del entorno de desarrollo
 ```
 
