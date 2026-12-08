@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: home-credit-inference-api
+    runtime: docker
+    dockerfilePath: ./services/inference-service/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: MODELS_DIR
+        value: /app/models
+      - key: MODEL_FILENAME
+        value: modelo_final_lgbm.pkl
+      - key: METADATA_FILENAME
+        value: metadata_inferencia_final.json

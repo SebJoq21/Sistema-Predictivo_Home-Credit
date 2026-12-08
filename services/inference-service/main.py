@@ -28,6 +28,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 # Configuración de logs sin PII (Ley N.° 29733)
@@ -121,6 +122,17 @@ app = FastAPI(
     ),
     version="1.0.0-fase6",
     lifespan=lifespan,
+)
+
+# Configuración CORS para consumo desde frontend desplegado (p. ej. Vercel) o local
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
+_allowed_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()] or ["*"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
 )
 
 
